@@ -1,0 +1,11 @@
+services:
+  reverse-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nginx-reverse-proxy
+    ports:
+      - "80:80"
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
